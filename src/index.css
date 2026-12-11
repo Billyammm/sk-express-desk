@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy-50: #eef3f9;
+  --color-navy-100: #dbe5f1;
+  --color-navy-700: #1e4372;
+  --color-navy-800: #16345a;
+  --color-navy-900: #0f2744;
+  /* System fonts only: nothing to download, so text renders the same offline */
+  --font-sans: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  @apply bg-slate-50 text-base leading-relaxed text-slate-900 antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-emerald-500);
+  outline-offset: 2px;
+}
+
+button,
+a,
+label[class*='cursor-pointer'] {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

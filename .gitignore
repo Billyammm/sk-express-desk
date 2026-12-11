@@ -1,0 +1,19 @@
+node_modules
+dist
+dev-dist
+*.local
+
+# graphify: keep graph.json / GRAPH_REPORT.md / graph.html; these are machine-local
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+**/graphify-out/cache/
+# graphify temp files from an interrupted run (they hold local paths)
+graphify-out/.graphify_*.json
+!graphify-out/.graphify_labels.json
+graphify-out/.graphify_*.txt
+
+# copied from a private repo; stays on this PC only
+.claude/skills/
+.claude/settings.local.json
+.vercel
+.env*

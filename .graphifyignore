@@ -1,0 +1,5 @@
+# Keep the graph about the app itself
+.claude/
+public/
+package-lock.json
+graphify-out/
