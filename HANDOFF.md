@@ -1,6 +1,11 @@
 # Handoff — SK Express Desk & PDF Template Vault
 
-_Last updated: 2026-12-13 · Status: v1.2 (drag-and-drop upload, whiteout patches, stray-drop guard), built, tested, pushed to GitHub, ready for Vercel deploy_
+_Last updated: 2026-12-13 · Status: v1.2 (drag-and-drop upload, whiteout patches, stray-drop guard), built, tested, pushed to GitHub, live on Vercel_
+
+- **Live site (give this one to clerks):** https://sk-express-desk.vercel.app
+- **This deployment (Vercel login required):** https://sk-express-desk-be4rh1hg3-billyammms-projects.vercel.app
+
+`vercel.json` handles SPA routing and `sw.js` no-cache.
 
 ## What it is
 An offline-first PWA so SK officers and clerks of **Barangay San Teodoro, Mabini, Batangas** can issue certificates in 3 steps with no internet:
@@ -36,7 +41,7 @@ choose a PDF template → pick or add a resident/KK youth → pick a purpose →
 
 ## Known gaps / risks
 1. **Browser storage is the only copy.** Clearing site data wipes the vault. The daily USB backup is the safety net, so tell clerks to do it every day.
-2. **The install prompt itself was not seen.** The manifest, icons and service worker check out, but the automated browser can't show Chrome/Edge's install button. After deploying, check it once on the office PC (address-bar install icon).
+2. ~~The install prompt itself was not seen.~~ **Completed 2026-12-13:** install prompt on the live site confirmed by the project owner.
 3. **Scanned PDFs are images:** stamping writes over the scan, so place fields on blank space. There's no OCR or form-field detection.
 3a. **A whiteout only covers text visually; it does not redact it.** On a PDF that contains real text (not a scan), the old words are still in the file and can be selected or copied. It's fine for outdated names and dates, but not for hiding private information.
 4. **Directory list is capped at 200 rows** (`LIMIT` in `Directory.tsx`, marked `shortcut:`). Add virtualization if it grows past a few thousand.
@@ -51,7 +56,6 @@ choose a PDF template → pick or add a resident/KK youth → pick a purpose →
 - **Next steps (deferred for later):** split `src/utils/core.test.ts` per module; move `downloadBlob` out of `format.ts`.
 
 ## Suggested next steps
-- Deploy to Vercel. `vercel.json` handles SPA routing and `sw.js` no-cache.
 - An SK seal/logo option on the starter templates.
 - Signatory name (SK Chairperson) in Settings, stamped automatically.
 - Optional: a monthly report (counts per template / per purok) from `issuedLogs`.
