@@ -1,6 +1,6 @@
 # Handoff — SK Express Desk & PDF Template Vault
 
-_Last updated: 2026-12-11 · Status: v1.1 (PNG PWA icons + rotated-PDF stamping), built, tested, ready to push and deploy_
+_Last updated: 2026-12-13 · Status: v1.2 (drag-and-drop upload, whiteout patches, stray-drop guard), built, tested, pushed to GitHub, ready for Vercel deploy_
 
 ## What it is
 An offline-first PWA so SK officers and clerks of **Barangay San Teodoro, Mabini, Batangas** can issue certificates in 3 steps with no internet:
@@ -44,6 +44,11 @@ choose a PDF template → pick or add a resident/KK youth → pick a purpose →
 6. Printing uses a hidden iframe + `contentWindow.print()`. If that's blocked, it falls back to opening a new tab. Tested in Chrome only.
 7. The JS bundle is ~1.2 MB (pdf.js). Vite warns about chunk size; this is harmless because everything is precached.
 8. The graphify health check flags 1 dangling edge and a dozen collapsed duplicate edges. These are normal for repeated calls between the same functions, and lookups work.
+
+## Folder structure audit (2026-12-13)
+- **Completed:** audit against `project-structure.md`; deleted the stray `src/graphify-out/` cache and removed the duplicate `.vercel` line in `.gitignore`. No source files moved.
+- **Status & decisions:** found 0 High, 1 Medium, 3 Low; the Medium and one Low are fixed. The `pages/components/utils/db` layout stays as is.
+- **Next steps (deferred for later):** split `src/utils/core.test.ts` per module; move `downloadBlob` out of `format.ts`.
 
 ## Suggested next steps
 - Push to GitHub, then deploy to Vercel. `vercel.json` handles SPA routing and `sw.js` no-cache.
