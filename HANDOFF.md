@@ -51,7 +51,7 @@ choose a PDF template → pick or add a resident/KK youth → pick a purpose →
 - **Next steps (deferred for later):** split `src/utils/core.test.ts` per module; move `downloadBlob` out of `format.ts`.
 
 ## Suggested next steps
-- Push to GitHub, then deploy to Vercel. `vercel.json` handles SPA routing and `sw.js` no-cache.
+- Deploy to Vercel. `vercel.json` handles SPA routing and `sw.js` no-cache.
 - An SK seal/logo option on the starter templates.
 - Signatory name (SK Chairperson) in Settings, stamped automatically.
 - Optional: a monthly report (counts per template / per purok) from `issuedLogs`.
